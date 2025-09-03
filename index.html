@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heyyy Ammuu!!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Helvetica', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffd1dc, #fce4ec, #e2f0ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+        
+        h1 {
+            color: #ff6b93;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #ff6b93;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .btn {
+            padding: 16px 35px;
+            margin: 12px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            font-weight: bold;
+            font-family: 'Comic Neue', cursive;
+        }
+        
+        .next-btn {
+            background-color: #a5d6ff;
+            color: white;
+            font-size: 1.4rem;
+            padding: 18px 40px;
+        }
+        
+        .yes-btn {
+            background-color: #7effd4;
+            color: #ff6b93;
+        }
+        
+        .no-btn {
+            background-color: #ffa5a5;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .will-btn {
+            background-color: #b5a5ff;
+            color: white;
+        }
+        
+        .wont-btn {
+            background-color: #ffa5e5;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+        }
+        
+        .btn:active {
+            transform: translateY(2px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        /* Hearts styling */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff6b93;
+            opacity: 0.8;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .final-text {
+            font-size: 2rem;
+            color: #ff6b93;
+            margin: 25px 0;
+            line-height: 1.6;
+            font-weight: bold;
+            font-family: 'Chewy', cursive;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulse 1.2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(10deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        .message {
+            font-size: 1.2rem;
+            color: #ff85a2;
+            margin-top: 15px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="main-text">Heyyy Ammuu!!</h1>
+        <button id="next-btn" class="btn next-btn">Next</button>
+        
+        <div id="sad-question" class="hidden">
+            <h2 id="question-text">Are you sad love?</h2>
+            <button id="yes-btn" class="btn yes-btn">Yes</button>
+            <button id="no-btn" class="btn no-btn">No</button>
+           
+        </div>
+        
+        <div id="will-question" class="hidden">
+            <h2 id="reason-text">Will you tell me the reason?</h2>
+            <button id="will-btn" class="btn will-btn">I will</button>
+            <button id="wont-btn" class="btn wont-btn">I won't</button>
+            
+        </div>
+        
+        <div id="final-message" class="hidden">
+            <p class="final-text">YAYY!!! I LOVE YOU BBG!!! I KNEW YOU WILL COME AROUND!!! PLEASE DONT BE SAD AND PLEASE DONT BE MAD AT ME!! ANYWAYYY I LOVE YOUUUU BABYYY MWAHHHHH!!!!</p>
+        </div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHearts() {
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💓', '💘', '💞'];
+            
+            for (let i = 0; i < 30; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                heart.style.left = Math.random() * window.innerWidth + 'px';
+                heart.style.top = Math.random() * window.innerHeight + 'px';
+                heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                heart.style.animationDuration = (4 + Math.random() * 6) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(heart);
+            }
+        }
+        
+        createHearts();
+        
+        // Button functionality
+        const nextBtn = document.getElementById('next-btn');
+        const sadQuestion = document.getElementById('sad-question');
+        const questionText = document.getElementById('question-text');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const willQuestion = document.getElementById('will-question');
+        const reasonText = document.getElementById('reason-text');
+        const willBtn = document.getElementById('will-btn');
+        const wontBtn = document.getElementById('wont-btn');
+        const finalMessage = document.getElementById('final-message');
+        const mainText = document.getElementById('main-text');
+        
+        let noClicks = 0;
+        const noButtonTexts = [
+            "MEANIE",
+            "KUSHAL I KNOW YOU ARE LYING",
+            "ILL BEAT YOU UP ISTG",
+            "NANGE NENU ISHTA ILLA",
+            "STILL LYING",
+            "LIAR ALERT!!!",
+            "......."
+            
+        ];
+        
+        let wontClicks = 0;
+        const wontButtonTexts = [
+            "Ammu this again??",
+            "I'll cry at this point",
+            "Show mercy nigga",
+            "Do you not love me???",
+            "Babe seriously???",
+            "AMMU PWEASEEEEE",
+            "........"
+            
+        ];
+        
+        nextBtn.addEventListener('click', function() {
+            nextBtn.classList.add('hidden');
+            mainText.classList.add('hidden');
+            sadQuestion.classList.remove('hidden');
+        });
+        
+        noBtn.addEventListener('click', function() {
+            // Increase button size
+            const currentSize = parseFloat(getComputedStyle(noBtn).fontSize);
+            noBtn.style.fontSize = (currentSize + 4) + 'px';
+            
+            // Change question text
+            questionText.textContent = noButtonTexts[noClicks % noButtonTexts.length];
+            noClicks++;
+        });
+        
+        yesBtn.addEventListener('click', function() {
+            sadQuestion.classList.add('hidden');
+            willQuestion.classList.remove('hidden');
+        });
+        
+        let willBtnSize = 1.3; // Initial font size in rem
+        
+        wontBtn.addEventListener('click', function() {
+            // Increase the size of the "I will" button
+            willBtnSize += 0.4;
+            willBtn.style.fontSize = willBtnSize + 'rem';
+            
+            // Change reason text
+            reasonText.textContent = wontButtonTexts[wontClicks % wontButtonTexts.length];
+            wontClicks++;
+        });
+        
+        willBtn.addEventListener('click', function() {
+            willQuestion.classList.add('hidden');
+            finalMessage.classList.remove('hidden');
+            
+            // Add more hearts when final message is shown
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('heart');
+                    heart.innerHTML = '❤️';
+                    heart.style.left = Math.random() * window.innerWidth + 'px';
+                    heart.style.top = Math.random() * window.innerHeight + 'px';
+                    heart.style.fontSize = (25 + Math.random() * 35) + 'px';
+                    heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+                    document.body.appendChild(heart);
+                }, i * 200);
+            }
+        });
+    </script>
+</body>
+</html>
